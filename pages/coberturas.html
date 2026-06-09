@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Coberturas</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+
+h1{
+    margin-bottom:20px;
+}
+
+form{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+input{
+    padding:10px;
+}
+
+button{
+    padding:10px 15px;
+    cursor:pointer;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th,
+td{
+    border-bottom:1px solid #ddd;
+    padding:12px;
+    text-align:left;
+}
+
+th{
+    background:#f5f5f5;
+}
+
+.status-ok{
+    color:green;
+    font-weight:bold;
+}
+
+.status-alerta{
+    color:orange;
+    font-weight:bold;
+}
+
+.status-urgente{
+    color:red;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="content">
+
+<h1>🐗 Controle de Coberturas</h1>
+
+<form id="formCobertura">
+
+<select id="porca" required>
+    <option value="">
+        Selecione a Porca
+    </option>
+</select>
+
+<input
+type="text"
+id="barrao"
+placeholder="Nome do Barrão"
+required
+>
+
+<input
+type="date"
+id="dataCobertura"
+required
+>
+
+<input
+type="text"
+id="observacao"
+placeholder="Observação"
+>
+
+<button type="submit">
+Registrar Cobertura
+</button>
+
+</form>
+
+<hr>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Porca</th>
+<th>Barrão</th>
+<th>Cobertura</th>
+<th>Retorno ao Cio</th>
+<th>Prenhez</th>
+<th>Parto Previsto</th>
+<th>Dias</th>
+<th>Status</th>
+<th>Observação</th>
+<th>Ações</th>
+</tr>
+
+</thead>
+
+<tbody id="listaCoberturas">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script src="../js/coberturas.js"></script>
+
+</body>
+</html>

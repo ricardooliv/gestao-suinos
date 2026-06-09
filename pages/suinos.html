@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cadastro de Suínos</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+
+h1{
+    margin-bottom:20px;
+}
+
+form{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+input,
+select{
+    padding:10px;
+}
+
+button{
+    padding:10px 15px;
+    cursor:pointer;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th,
+td{
+    border-bottom:1px solid #ddd;
+    padding:12px;
+    text-align:left;
+}
+
+th{
+    background:#f5f5f5;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="content">
+
+<h1>🐷 Cadastro de Suínos</h1>
+
+<form id="formSuino">
+
+    <input
+        type="text"
+        id="brinco"
+        placeholder="Brinco"
+        required
+    >
+
+    <input
+        type="text"
+        id="nome"
+        placeholder="Nome"
+        required
+    >
+
+    <select id="sexo">
+        <option>Macho</option>
+        <option>Fêmea</option>
+    </select>
+
+    <input
+        type="date"
+        id="nascimento"
+        required
+    >
+
+    <select id="categoria">
+        <option>Leitão</option>
+        <option>Creche</option>
+        <option>Engorda</option>
+        <option>Matriz</option>
+        <option>Reprodutor</option>
+    </select>
+
+    <input
+        type="number"
+        id="peso"
+        placeholder="Peso (kg)"
+        required
+    >
+
+    <input
+        type="text"
+        id="observacao"
+        placeholder="Observação"
+    >
+
+    <button type="submit">
+        Salvar
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Animais Cadastrados</h2>
+
+<div style="margin-bottom:15px;">
+
+    <button type="button" onclick="selecionarTodos()">
+    Selecionar Todos
+    </button>
+
+    <select id="categoriaLote">
+
+        <option value="">
+            Alterar Categoria
+        </option>
+
+        <option value="Leitão">
+            Leitão
+        </option>
+
+        <option value="Creche">
+            Creche
+        </option>
+
+        <option value="Engorda">
+            Engorda
+        </option>
+
+        <option value="Matriz">
+            Matriz
+        </option>
+
+        <option value="Reprodutor">
+            Reprodutor
+        </option>
+
+    </select>
+
+    <button type="button" onclick="alterarCategoriaLote()">
+    Aplicar
+    </button>
+
+</div>
+
+<table>
+
+    <thead>
+        <tr>
+
+            <th>✓</th>
+
+            <th>Brinco</th>
+
+            <th>Nome</th>
+
+            <th>Sexo</th>
+
+            <th>Nascimento</th>
+
+            <th>Categoria</th>
+
+            <th>Peso</th>
+
+            <th>Ações</th>
+
+        </tr>
+    </thead>
+
+    <tbody id="listaSuinos">
+
+    </tbody>
+
+</table>
+
+</div>
+
+<script src="../js/suinos.js"></script>
+
+</body>
+</html>

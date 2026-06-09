@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Controle de Cio</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+th{
+    background:#f5f5f5;
+}
+
+form{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+input,select{
+    padding:10px;
+}
+
+button{
+    padding:10px 15px;
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="content">
+
+<h1>🐗 Controle de Cio</h1>
+
+<form id="formCio">
+
+    <select id="porca" required>
+        <option value="">
+            Selecione a Porca
+        </option>
+    </select>
+
+    <input
+        type="date"
+        id="dataCio"
+        required
+    >
+
+    <input
+        type="text"
+        id="observacao"
+        placeholder="Observação"
+    >
+
+    <button type="submit">
+        Registrar Cio
+    </button>
+
+</form>
+
+<table>
+
+<thead>
+<tr>
+    <th>Porca</th>
+    <th>Data do Cio</th>
+    <th>Cobrir em</th>
+    <th>Status</th>
+    <th>Ações</th>
+</tr>
+</thead>
+
+<tbody id="listaCios">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script src="../js/cio.js"></script>
+
+</body>
+</html>

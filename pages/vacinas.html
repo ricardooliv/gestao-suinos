@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vacinas e Medicamentos</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+
+form{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+input,
+select{
+    padding:10px;
+}
+
+button{
+    padding:10px 15px;
+    cursor:pointer;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,
+td{
+    border-bottom:1px solid #ddd;
+    padding:10px;
+    text-align:left;
+}
+
+th{
+    background:#f5f5f5;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="content">
+
+<h1>💉 Vacinas e Medicamentos</h1>
+
+<form id="formVacina">
+
+    <input
+        type="text"
+        id="nome"
+        placeholder="Nome"
+        required
+    >
+
+    <select id="tipo">
+
+        <option value="Vacina">
+            Vacina
+        </option>
+
+        <option value="Medicamento">
+            Medicamento
+        </option>
+
+    </select>
+
+    <input
+        type="text"
+        id="finalidade"
+        placeholder="Para que serve"
+        required
+    >
+
+    <select id="reforco">
+
+        <option value="Não">
+            Não precisa reforço
+        </option>
+
+        <option value="Sim">
+            Precisa reforço
+        </option>
+
+    </select>
+
+    <input
+        type="number"
+        id="dias"
+        placeholder="Dias para reforço"
+        value="0"
+    >
+
+    <button type="submit">
+        Salvar
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Cadastros</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Nome</th>
+<th>Tipo</th>
+<th>Finalidade</th>
+<th>Reforço</th>
+<th>Dias</th>
+<th>Ações</th>
+
+</tr>
+
+</thead>
+
+<tbody id="listaVacinas">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script src="../js/vacinas.js"></script>
+
+</body>
+</html>

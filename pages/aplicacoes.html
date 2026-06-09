@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aplicações</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+
+form{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+input,
+select{
+    padding:10px;
+}
+
+button{
+    padding:10px 15px;
+    cursor:pointer;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+th,
+td{
+    border-bottom:1px solid #ddd;
+    padding:10px;
+    text-align:left;
+}
+
+th{
+    background:#f5f5f5;
+}
+
+.caixa-lote{
+    border:1px solid #ddd;
+    padding:15px;
+    margin-bottom:20px;
+}
+
+.lista-animais{
+    max-height:300px;
+    overflow-y:auto;
+    border:1px solid #ddd;
+    padding:10px;
+    margin-top:10px;
+}
+
+.item-animal{
+    margin-bottom:5px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="content">
+
+<h1>💉 Aplicações</h1>
+
+<div class="caixa-lote">
+
+<h2>Aplicação em Lote</h2>
+
+<button
+type="button"
+onclick="selecionarTodosAnimais()">
+Selecionar Todos
+</button>
+
+<div
+id="listaAnimaisLote"
+class="lista-animais">
+</div>
+
+<br>
+
+<select id="vacinaLote">
+
+<option value="">
+Selecione a Vacina
+</option>
+
+</select>
+
+<input
+type="date"
+id="dataLote"
+>
+
+<button
+type="button"
+onclick="aplicarLote()">
+💉 Aplicar em Lote
+</button>
+
+</div>
+
+<hr>
+
+<h2>Aplicação Individual</h2>
+
+<form id="formAplicacao">
+
+<select id="animal" required>
+<option value="">
+Selecione o Animal
+</option>
+</select>
+
+<select id="vacina" required>
+<option value="">
+Selecione a Vacina
+</option>
+</select>
+
+<input
+type="date"
+id="dataAplicacao"
+required
+>
+
+<button type="submit">
+Registrar Aplicação
+</button>
+
+</form>
+
+<hr>
+
+<h2>Histórico</h2>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Animal</th>
+<th>Vacina</th>
+<th>Aplicação</th>
+<th>Próxima Dose</th>
+<th>Ações</th>
+</tr>
+
+</thead>
+
+<tbody id="listaAplicacoes">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script src="../js/aplicacoes.js"></script>
+
+</body>
+</html>

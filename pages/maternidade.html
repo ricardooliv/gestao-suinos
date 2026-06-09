@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maternidade</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <div class="content">
+
+        <h1>Maternidade</h1>
+
+        <form id="formParto">
+
+            <input
+                type="text"
+                id="porca"
+                placeholder="Nome da Porca"
+                required
+            >
+
+            <input
+                type="date"
+                id="dataParto"
+                required
+            >
+
+            <input
+                type="number"
+                id="vivos"
+                placeholder="Nascidos Vivos"
+                required
+            >
+
+            <input
+                type="number"
+                id="mortos"
+                placeholder="Nascidos Mortos"
+                required
+            >
+
+            <button type="submit">
+                Registrar Parto
+            </button>
+
+        </form>
+
+        <hr>
+
+        <h2>Partos Registrados</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Porca</th>
+                    <th>Data</th>
+                    <th>Vivos</th>
+                    <th>Mortos</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaPartos">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <script src="../js/maternidade.js"></script>
+
+</body>
+</html>

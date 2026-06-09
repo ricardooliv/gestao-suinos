@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Suínos</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e293b">
+</head>
+<body>
+
+    <aside class="sidebar">
+
+        <h2> SITIORRSUINOS</h2>
+
+       <nav>
+    <a href="index.html"> Dashboard</a>
+
+    <a href="pages/suinos.html"> Animais</a>
+
+    <a href="pages/coberturas.html"> Coberturas</a>
+
+    <a href="pages/maternidade.html"> Partos</a>
+
+    <a href="pages/vacinas.html"> Vacinas e Medicamentos</a>
+
+    <a href="pages/aplicacoes.html"> Aplicações</a>
+
+    <a href="pages/cio.html"> Controle de Cio</a>
+
+    </nav>
+
+    </aside>
+
+    <main class="content">
+
+        <header class="topo">
+
+    <h1>Painel da Granja</h1>
+
+    <button
+        class="btn-sistema"
+        onclick="toggleSistema()"
+    >
+        ⚙️ Sistema
+    </button>
+
+</header>
+
+<div
+    id="menuSistema"
+    class="menu-sistema"
+>
+
+    <button onclick="exportarBackup()">
+        💾 Exportar Backup
+    </button>
+
+    <button onclick="document.getElementById('arquivoBackup').click()">
+        📂 Importar Backup
+    </button>
+
+    <button onclick="gerarPDF()">
+        📄 Gerar Relatório PDF
+    </button>
+
+</div>
+
+<input
+    type="file"
+    id="arquivoBackup"
+    accept=".json"
+    style="display:none"
+>
+
+        <section class="cards">
+
+            <div class="card">
+                <h3>Total de Animais</h3>
+                <p id="total-suinos">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Matrizes</h3>
+                <p id="matrizes">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Leitões</h3>
+                <p id="leitoes">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Engorda</h3>
+                <p id="abate">0</p>
+            </div>
+
+        </section>
+
+            <h2>Último Parto</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Porca</th>
+                        <th>Data</th>
+                        <th>Vivos</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabela-partos">
+
+                    <tr>
+                        <td colspan="3">
+                            Nenhum parto registrado
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <br>
+
+        <section class="ultimos-partos">
+
+            <h2>Próxima Cobertura / Parto</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Porca</th>
+                        <th>Cobertura</th>
+                        <th>Parto Previsto</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabela-coberturas">
+
+                    <tr>
+                        <td colspan="3">
+                            Nenhuma cobertura registrada
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <section class="ultimos-partos">
+
+    <h2>⚠ Próximos Eventos</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Porca</th>
+                <th>Evento</th>
+                <th>Data</th>
+            </tr>
+        </thead>
+
+        <tbody id="alertas">
+
+            <tr>
+                <td colspan="3">
+                    Nenhum evento próximo
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
